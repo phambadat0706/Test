@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Mấy Con Chó</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: rgb(221, 156, 156);
+            transition: background 0.5s ease;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .character-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        .character-frame {
+            border: 8px solid #f44336; /* Viền màu đỏ giống nút từ chối */
+            border-radius: 25px;       /* Bo góc cho khung viền */
+            padding: 15px;             /* Khoảng cách giữa viền và ảnh */
+            max-width: 600px;         /* Chiều rộng tối đa của khung */
+            width: 90%;               /* Chiều rộng mặc định là 90% màn hình để to ngang */
+            background-color: white;  /* Màu nền của khung để ảnh nổi bật */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Thêm hiệu ứng bóng cho khung */
+            
+            /* Thêm hiệu ứng bay lơ lửng cho CẢ KHUNG */
+            animation: float 2s ease-in-out infinite; 
+        }
+
+        /* 3. ĐIỀU CHỈNH ẢNH GIF ĐỂ LẤP ĐẦY CHIỀU NGANG KHUNG */
+        .character-frame img {
+            width: 100%;           /* Ảnh to ngang, lấp đầy chiều ngang của khung */
+            height: auto;          /* Chiều cao tự động tính toán để giữ tỉ lệ */
+            object-fit: contain;  /* Đảm bảo toàn bộ ảnh GIF hiển thị trong khung */
+            display: block;        /* Loại bỏ khoảng trắng thừa dưới ảnh */
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .button-container {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Style chung cho 2 nút */
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s ease; /* Hiệu ứng mượt khi to lên */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Nút màu xanh */
+        #btn-green {
+            background-color: #4CAF50;
+            z-index: 10;
+        }
+
+        /* Nút màu đỏ */
+        #btn-red {
+            background-color: #f44336;
+        }
+        
+        #success-text {
+            display: none;
+            font-size: 40px;
+            color: #d32f2f;
+            font-weight: bold;
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="character-container">
+        <img id="character" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTkwMzJlcnE2NzVlamp6bWM5aTN0MXFvMjVvY2lqNmc3aW5rOWFzcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/BTyIxHpbFGvbW/giphy.gif" alt="Cute Character">
+    </div>
+
+    <div id="success-text">Tuyệt vời! Mày Chính Là Con Chó  ❤️</div>
+    
+    <div class="button-container">
+        <button id="btn-green">Là Con Chó</button>
+        <button id="btn-red">Không Là Con Chó</button>
+    </div>
+
+    <script>
+
+        const btnGreen = document.getElementById('btn-green');
+        const btnRed = document.getElementById('btn-red');
+        const character = document.getElementById('character');
+        const body = document.body;
+        const successText = document.getElementById('success-text');
+
+        let greenScale = 1;
+        btnRed.addEventListener('click', () => {
+            greenScale += 0.4; 
+            btnGreen.style.transform = `scale(${greenScale})`;
+        
+            const redTexts = ["Bạn chắc chưa?", "Nghĩ kỹ lại đi!", "Không thể nào", "Ấn nút kia đi mà :("];
+            btnRed.innerText = redTexts[Math.floor(Math.random() * redTexts.length)];
+        });
+        btnGreen.addEventListener('click', () => {
+            body.style.backgroundImage = "url('https://i.pinimg.com/originals/7a/d6/90/7ad6905cb9e0d159048a609d9efdbdfb.gif')"; // Một ảnh nền pháo hoa/trái tim
+            body.style.backgroundSize = "cover";
+            body.style.backgroundPosition = "center";
+    
+            character.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2Y4eDBsamE1OXZuZnhkbG51M3Jybjh0MDVuYmxnYmIyeXR0NnkxZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/l4FGI8GoTL7N4DsyI/giphy.gif";
+            btnGreen.style.display = 'none';
+            btnRed.style.display = 'none';
+            successText.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
